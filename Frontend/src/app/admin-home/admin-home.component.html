@@ -1,0 +1,52 @@
+<div class="container">
+    <div class="container">
+      <h1 class="display-4" style="text-align:center">Public Content</h1>
+      <div>
+        <!-- <div style="margin-left: 500px;display: flex;margin-top: 10px;">
+            <label for="exampleInputEmail1" class="form-label">Rechercher Par Mot Clé :</label>
+            <input [(ngModel)]="texte" class="form-control w-25" style="margin-left: 20px;">
+        </div> -->
+        
+        <div style="margin-top: 10px;margin-bottom: 20px;"> 
+        <table *ngIf="employees; else vide" border="1" class="table table-dark table-striped table-hover" style="width: 80%; margin: auto;text-align: center;">
+            <thead>
+                <tr>
+                    <td scope="col">ID</td>
+                    <td scope="col">name</td>
+                    <td scope="col">email</td>
+                    <td scope="col">jobTitle</td>
+                    <td scope="col">phone</td>
+                    <td scope="col">imageUrl</td>
+                    <td scope="col">description</td>
+                    <td scope="col">Status</td>
+                    <td scope="col">Actions</td>
+                </tr>
+            </thead>
+            <tbody *ngFor="let e of employees">
+                <tr>
+                    <td scope="row" style="color: white;">{{e.id}}</td>
+                    <td scope="row" style="color: white;"><a>{{e.name| uppercase}}</a></td>
+                    <td scope="row" style="color: white;">{{e.email}}</td>
+                    <td scope="row" style="color: white;">{{e.jobTitle}}</td>
+                    <td scope="row" style="color: white;">{{e.phone}}</td>
+                
+                    <td scope="row" style="color: white;"><img src={{e.imageUrl}} class="img-fluid rounded-start"/></td>
+                    <td scope="row" style="color: white;">{{e.description}}</td>
+                    <td scope="row" style="color: white;">{{e.user.username}}</td>
+                    <td scope="row" style="color: white;">{{e.status}}</td>
+                    <td style="color: white;">
+                        <button class="btn btn-success" type="button" (click)=accept(e.id)>Accept</button>
+                        <button class="btn btn-danger" style="margin-left: 10px;" type="button" (click)=delete(e.id)>Decline</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <br><br><br><br><br><br><br><br><br><br>
+        </div>
+        
+        <ng-template #vide> <h1 class="display-4" style="text-align:center;color: red;">No Employees Available</h1></ng-template>
+    </div>
+    
+  </div>
+  

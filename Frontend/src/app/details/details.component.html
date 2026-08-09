@@ -1,0 +1,40 @@
+<div class="row d-flex justify-content-around">
+    <div class="col-12 col-lg-5 img-fluid" id="product_image" style="margin-top: 100px;">
+        <div>
+            <button class="btn btn-secondary btn-sm" style="margin-bottom: 50px;" routerLink="/home">Go Back To
+                Home</button>
+            <img class="card" width="500px" height="300px" src={{employee?.imageUrl}} class="img-fluid rounded-start"
+                alt="img">
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5 mt-5 card" style="background-color:#a6aaad;">
+        <h4 class="mt-2">ID:</h4>
+        <p>Employee: {{employee?.id}}</p>
+        <hr />
+        <h4 class="mt-2">Name:</h4>
+
+        <p>{{employee?.name}}</p>
+        <hr />
+        <h4 class="mt-2">Email:</h4>
+
+        <p>{{employee?.email}}</p>
+        <hr />
+        <h4 class="mt-2">jobTitle:</h4>
+
+        <p>{{employee?.jobTitle}}</p>
+        <hr />
+        <h4 class="mt-2">Phone Number :</h4>
+
+        <p>{{employee?.phone }}</p>
+        <hr />
+        <h4 class="mt-2">Description:</h4>
+
+        <p>{{employee?.description }}</p>
+        <hr />
+        <h4 class="mt-2">Owner :</h4>
+
+        <p>{{employee?.user.username}}</p>
+    </div>
+    <br>
+</div>

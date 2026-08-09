@@ -1,0 +1,59 @@
+<div class="d-flex" style="justify-content: space-around;" *ngIf="!isLoggedIn">
+  <div style="margin-top:220px ;">
+    <h2 style="color: #6626A0;">Welcome To "My HR" </h2>
+    <p style="font-family: Georgia, serif;margin-top:40px ;font-size:200%;">Welcome to our website , <br>
+       you want to Store your employees<br>
+        data in a modern ways? <br><br>
+      Do not hesitate to <a routerLink="/register"> join us </a>
+    </p>
+  </div>
+  <div class="ml-4" style="margin-top:150px ;">
+    <img src="../../assets/images/—Pngtree—modern flat design concept of_5332875.png" width="500px" height="500px"
+      alt="img">
+    <br><br><br><br><br><br><br><br><br><br>
+  </div>
+</div>
+
+<h1 class="display-4" style="text-align: center" *ngIf="isLoggedIn">
+  Employees
+</h1>
+
+<div class="d-flex" *ngIf="isLoggedIn || employees">
+  <div>
+    <div style="margin-left: 90px; display: flex; margin-top: 30px">
+      <label class="form-label">Search By Name :</label>
+      <input (ngModelChange)="searchEmployee(key.value)" #key="ngModel" ngModel type="search" class="form-control w-25" style="margin-left: 20px" />
+    </div>
+    <div class="container" style="justify-content: center" *ngFor="let e of employees">
+      <div class="card mb-3 ml-3 mt-4 rounded" style="max-width: 540px" *ngIf="e.status == 'Accepted'">
+        <div class="row g-0">
+          <div class="col-md-4 " style="margin: auto;">
+            <img src={{e.imageUrl}} class="img-fluid rounded-start" />
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title" style="text-align: center">
+                <strong>Employee Name : </strong>{{ e.name }}
+              </h5>
+              <p class="card-text">
+                <strong>Email : </strong>{{ e.email }}
+              </p>
+              <p class="card-text">
+                <strong>Job Title:  </strong>{{ e.jobTitle }}
+              </p>
+              <!-- <p class="card-text">
+            <strong>STATUS :</strong>{{el.status}}
+          </p> -->
+              <p class="card-text d-flex" style="justify-content: space-between">
+                <small class="text-muted"><strong>Owner :</strong>{{ e.user.username }}</small>
+                <button class="btn btn-sm btn-secondary" routerLink="/details/{{ e.id }}">
+                  ViewDetails
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
